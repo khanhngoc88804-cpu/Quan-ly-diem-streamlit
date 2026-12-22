@@ -12,19 +12,19 @@ data = {
     'Diem_cuoi_ky': [9, 8, 10, 10, 9, 7, 8, 7, 6, 7]
 }
 
-# Tạo DataFrame
+# Tạo DataFrame & Tính toán
 df = pd.DataFrame(data)
-df['Tong_ket'] = (df['Chuyen can'] * 0.2 + df['Giua ky'] * 0.3 + df['Cuoi ky'] * 0.5).round(2)
+df['Tong_ket'] = (df['Diem huyen can'] * 0.2 + df['Diem giua ky'] * 0.3 + df['Diem cuoi ky'] * 0.5).round(2)
 
 def phan_loai(diem)
  if diem >= 8.5: return "Học lực giỏi"
- elif 7 <= diem < 8.5: return "Học lực khá"
- elif 5 <= diem < 7: return "Học lực trung bình"
+ elif  diem >= 7: return "Học lực khá"
+ elif  diem >= 5: return "Học lực trung bình"
  else: return "Học lực yếu"
 df['Xep_loai'] = df['Tong_ket'].apply(phan_loai)
 
 # 2. Bảng điểm
-st.subheader("Bảng điểm")
+st.subheader("Bảng điểm sinh viên")
 st.dataframe(df, use_container_width=True)
 
 #3. Thống kê
@@ -39,10 +39,10 @@ st.subheader("Tra cứu")
 selected_name = st.selectbox("Chọn tên sinh viên:", df['Ho_ten'])
 selected_row = df[df['Ho_ten'] == selected_name]
 st.write("Thông tin sinh viên:", selected_row)
-st.write("Điểm chuyên cần:", selected_row['Chuyen can'].values[0])
-st.write("Điểm giữa kỳ:", selected_row['Giua ky'].values[0])
-st.write("Điểm cuối kỳ:", selected_row['Cuoi ky'].values[0])
-st.write("Điểm tổng kết:", selected_row['Tong_ket'].values[0])
+st.write("Điểm chuyên cần:", selected_row['Dien chuyen can'].values[0])
+st.write("Điểm giữa kỳ:", selected_row['Diem giua ky'].values[0])
+st.write("Điểm cuối kỳ:", selected_row['Diem cuoi ky'].values[0])
+st.write("Điểm tổng kết:", selected_row['Diem tong_ket'].values[0])
 st.write("Xếp loại:", selected_row['Xep_loai'].values[0])
 
 # 5.Biểu đồ cột

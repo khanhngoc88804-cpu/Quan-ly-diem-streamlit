@@ -48,7 +48,7 @@ st.write("Xếp loại:", selected_row['Xep_loai'].values[0])
 # 5.Biểu đồ cột
 st.subheader("Biểu đồ điểm tổng kết")
 fig, ax = plt.subplots(figsize=(10, 6))
-ax.bar(df['Ho_ten'], df['Tong_ket'], color='skyblue')
+ax.bar_chart(df['Ho_ten'], df['Tong_ket'], color='skyblue')
 ax.set_title('Điểm tổng kết của từng sinh viên')
 ax.set_xlabel('Họ và tên')
 ax.set_ylabel('Điểm tổng kết')
